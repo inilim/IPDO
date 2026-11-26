@@ -1,2 +1,7 @@
 /Tests export-ignore
 /.git* export-ignore
+
+/README.md export-ignore
+/LICENSE export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
