@@ -133,8 +133,9 @@ abstract class IPDO
     }
 
     /**
+     * @return static
      */
-    function setPDO(PDO $pdo): self
+    function setPDO(PDO $pdo)
     {
         $this->connect = $pdo;
         return $this;
@@ -187,8 +188,9 @@ abstract class IPDO
     /**
      * init connection
      * @throws \PDOException
+     * @return static
      */
-    function connect(): self
+    function connect()
     {
         if (null === $this->connect) {
             $this->connectDB();
@@ -258,9 +260,10 @@ abstract class IPDO
      * @template V
      * @param \Closure(static $self, V ...$args): void $callable
      * @param V ...$args
+     * @return static
      * @throws IPDOException|\Throwable
      */
-    function transaction(\Closure $callable, ...$args): self
+    function transaction(\Closure $callable, ...$args)
     {
         $this->transaction_v2($callable, ...$args);
         return $this;
